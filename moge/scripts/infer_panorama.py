@@ -15,7 +15,7 @@ import click
 @click.command(help='Inference script for panorama images')
 @click.option('--input', '-i', 'input_path', type=click.Path(exists=True), required=True, help='Input image or folder path. "jpg" and "png" are supported.')
 @click.option('--output', '-o', 'output_path', type=click.Path(), default='./output', help='Output folder path')
-@click.option('--pretrained', 'pretrained_model_name_or_path', type=str, default='Ruicheng/moge-vitl', help='Pretrained model name or path. Defaults to "Ruicheng/moge-vitl"')
+@click.option('--pretrained', 'pretrained_model_name_or_path', type=str, default='Ruicheng/moge-2-vitl', help='Pretrained model name or path. Defaults to "Ruicheng/moge-vitl"')
 @click.option('--device', 'device_name', type=str, default='cuda', help='Device name (e.g. "cuda", "cuda:0", "cpu"). Defaults to "cuda"')
 @click.option('--resize', 'resize_to', type=int, default=None, help='Resize the image(s) & output maps to a specific size. Defaults to None (no resizing).')
 @click.option('--resolution_level', type=int, default=9, help='An integer [0-9] for the resolution level of inference. The higher, the better but slower. Defaults to 9. Note that it is irrelevant to the output resolution.')
@@ -55,7 +55,7 @@ def main(
     from scipy.sparse.linalg import lsmr
 
     import utils3d
-    from moge.model.v1 import MoGeModel
+    from moge.model.v2 import MoGeModel
     from moge.utils.io import save_glb, save_ply
     from moge.utils.vis import colorize_depth
     from moge.utils.panorama import spherical_uv_to_directions, get_panorama_cameras, split_panorama_image, merge_panorama_depth
